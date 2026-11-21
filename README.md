@@ -1,5 +1,7 @@
 # pt — Portuguese NLP++
 
+[![PyPI: NLPPlus](https://img.shields.io/pypi/v/NLPPlus?label=PyPI%20NLPPlus&logo=pypi&logoColor=white)](https://pypi.org/project/NLPPlus/) [![npm: nlpplus](https://img.shields.io/npm/v/nlpplus?label=npm%20nlpplus&logo=npm)](https://www.npmjs.com/package/nlpplus)
+
 This repository is the home for all open-source work on **Portuguese** in
 the [VisualText](https://github.com/VisualText) organization. Analyzers,
 knowledge bases, tools, and experiments for processing the Portuguese
