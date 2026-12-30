@@ -10,20 +10,20 @@
 @NODES _ROOT
 
 @POST
-	if (N("s",1))
-		pnrename(N(1),"_substantivo");
-	else if (N("v",1))
-		pnrename(N(1),"_verbo");
-	else if (N("adj",1))
-		pnrename(N(1),"_adjetivo");
-	else if (N("adv",1))
-		pnrename(N(1),"_adverbio");
-	else if (N("prep",1))
-		pnrename(N(1),"_preposicao");
-	else if (N("pron",1))
-		pnrename(N(1),"_pronome");
+	if (N1.s)
+		pnrename(N1,"_substantivo");
+	else if (N1.v)
+		pnrename(N1,"_verbo");
+	else if (N1.adj)
+		pnrename(N1,"_adjetivo");
+	else if (N1.adv)
+		pnrename(N1,"_adverbio");
+	else if (N1.prep)
+		pnrename(N1,"_preposicao");
+	else if (N1.pron)
+		pnrename(N1,"_pronome");
 	else
-		pnrename(N(1),"_substantivo");
+		pnrename(N1,"_substantivo");
 @RULES
 _xNIL <-
 	_ambiguo	### (1)

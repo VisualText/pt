@@ -18,10 +18,10 @@
 #    determinante ou pronome, encabeça um sintagma preposicional.
 ###############################################
 @CHECK
-	if (!(N("prep",1) && (EhTipo(N(2),"_determinante") || EhTipo(N(2),"_pronome"))))
+	if (!(N1.prep && (EhTipo(N2,"_determinante") || EhTipo(N2,"_pronome"))))
 		fail();
 @POST
-	pnrename(N(1),"_preposicao");
+	pnrename(N1,"_preposicao");
 @RULES
 _xNIL <-
 	_ambiguo	### (1)
@@ -34,10 +34,10 @@ _xNIL <-
 #    ("pelas ruas", "de orvalho")
 ###############################################
 @CHECK
-	if (!(N("s",2) && !N("adj",2)))
+	if (!(N2.s && !N2.adj))
 		fail();
 @POST
-	pnrename(N(2),"_substantivo");
+	pnrename(N2,"_substantivo");
 @RULES
 _xNIL <-
 	_preposicao	### (1)
@@ -49,10 +49,10 @@ _xNIL <-
 #    ("tinha amassado", "está lançando", "foi destruída")
 ###############################################
 @CHECK
-	if (!N("v",3))
+	if (!N3.v)
 		fail();
 @POST
-	pnrename(N(3),"_verbo");
+	pnrename(N3,"_verbo");
 @RULES
 _xNIL <-
 	_auxiliar					### (1)
@@ -65,10 +65,10 @@ _xNIL <-
 #    ("ele viu", "ela partiu")
 ###############################################
 @CHECK
-	if (!N("v",2))
+	if (!N2.v)
 		fail();
 @POST
-	pnrename(N(2),"_verbo");
+	pnrename(N2,"_verbo");
 @RULES
 _xNIL <-
 	_pronome	### (1)
@@ -83,13 +83,13 @@ _xNIL <-
 #    substantivo final.
 ###############################################
 @CHECK
-	if (!N("v",3))
+	if (!N3.v)
 		fail();
-	if (!(EhTipo(N(4),"_preposicao") || EhTipo(N(4),"_adverbio")
-			|| EhTipo(N(4),"_determinante") || EhTipo(N(4),"_pronome")))
+	if (!(EhTipo(N4,"_preposicao") || EhTipo(N4,"_adverbio")
+			|| EhTipo(N4,"_determinante") || EhTipo(N4,"_pronome")))
 		fail();
 @POST
-	pnrename(N(3),"_verbo");
+	pnrename(N3,"_verbo");
 @RULES
 _xNIL <-
 	_xWILD [one match=(_substantivo _pronome)]	### (1) sujeito
@@ -103,10 +103,10 @@ _xNIL <-
 #    nominal, é adjetivo ("bela manhã", "fria manhã", "velho amigo").
 ###############################################
 @CHECK
-	if (!(N("adj",1) && EhNominal(N(2))))
+	if (!(N1.adj && EhNominal(N2)))
 		fail();
 @POST
-	pnrename(N(1),"_adjetivo");
+	pnrename(N1,"_adjetivo");
 @RULES
 _xNIL <-
 	_ambiguo	### (1)
@@ -119,12 +119,12 @@ _xNIL <-
 #    ("a cidade", "uma luz", "os telhados")
 ###############################################
 @CHECK
-	if (!(N("s",2) && !N("adj",2)))
+	if (!(N2.s && !N2.adj))
 		fail();
-	if (N("prep",2))		# palavra capaz de ser preposição não é núcleo nominal
+	if (N2.prep)		# palavra capaz de ser preposição não é núcleo nominal
 		fail();
 @POST
-	pnrename(N(2),"_substantivo");
+	pnrename(N2,"_substantivo");
 @RULES
 _xNIL <-
 	_xWILD [one match=(_determinante _adjetivo)]	### (1)
@@ -137,10 +137,10 @@ _xNIL <-
 #    "casa branca", "telhados cobertos").
 ###############################################
 @CHECK
-	if (!N("adj",2))
+	if (!N2.adj)
 		fail();
 @POST
-	pnrename(N(2),"_adjetivo");
+	pnrename(N2,"_adjetivo");
 @RULES
 _xNIL <-
 	_substantivo	### (1)
@@ -152,12 +152,12 @@ _xNIL <-
 #    -> o segundo também é substantivo ("o canto dos galos" sequência nominal).
 ###############################################
 @CHECK
-	if (!N("s",3))
+	if (!N3.s)
 		fail();
-	if (N("prep",3))		# preposição não encerra um composto nominal
+	if (N3.prep)		# preposição não encerra um composto nominal
 		fail();
 @POST
-	pnrename(N(3),"_substantivo");
+	pnrename(N3,"_substantivo");
 @RULES
 _xNIL <-
 	_determinante	### (1)

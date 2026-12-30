@@ -5,6 +5,6 @@
 
 @CODE
 
-SaveKB("frases.kbb",G("frases"),2);
+SaveKB("frases.kbb",G.frases,2);
 
 @@CODE

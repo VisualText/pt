@@ -12,10 +12,10 @@
 
 # Subordinativa dependente de contexto seguida de oração (sujeito + verbo).
 @CHECK
-	if (!EhPalavra(strtolower(N("$text",1)),G("subordcond")))
+	if (!EhPalavra(strtolower(N1.$text),G.subordcond))
 		fail();
 @POST
-	pnrename(N(1),"_subordinada");
+	pnrename(N1,"_subordinada");
 @RULES
 _xNIL <-
 	_xWILD [one match=(_preposicao _conjuncao _pronome _pronrelativo _adverbio)]	### (1)
@@ -26,10 +26,10 @@ _xNIL <-
 
 # Subordinativas confiáveis: marque onde aparecerem.
 @CHECK
-	if (!EhPalavra(strtolower(N("$text",1)),G("subordinativas")))
+	if (!EhPalavra(strtolower(N1.$text),G.subordinativas))
 		fail();
 @POST
-	pnrename(N(1),"_subordinada");
+	pnrename(N1,"_subordinada");
 @RULES
 _xNIL <-
 	_xANY	### (1)

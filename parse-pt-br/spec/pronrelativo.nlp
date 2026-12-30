@@ -11,10 +11,10 @@
 @NODES _ROOT
 
 @CHECK
-	if (!EhPalavra(strtolower(N("$text",2)),G("relativos")))
+	if (!EhPalavra(strtolower(N2.$text),G.relativos))
 		fail();
 @POST
-	pnrename(N(2),"_pronrelativo");
+	pnrename(N2,"_pronrelativo");
 @RULES
 _xNIL <-
 	_xWILD [one match=(_substantivo _adjetivo _pronome)]	### (1) o antecedente

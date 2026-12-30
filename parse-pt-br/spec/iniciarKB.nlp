@@ -5,8 +5,8 @@
 
 @CODE
 
-G("frases") = getconcept(findroot(),"frases");
-G("dictionary") = getconcept(findroot(),"dictionary");
+G.frases = getconcept(findroot(),"frases");
+G.dictionary = getconcept(findroot(),"dictionary");
 
 if (fileexists("kb/user/missing.dict")) {
 	loaddict("missing.dict");

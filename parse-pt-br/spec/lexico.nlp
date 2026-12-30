@@ -15,71 +15,71 @@
 @NODES _ROOT
 
 @POST
-	L("t") = strtolower(N("$text",1));
+	L.t = strtolower(N1.$text);
 
 	# --- verbos auxiliares / de ligação ---
-	if (EhAuxiliar(L("t"))) {
-		pnpush(N(1),"_auxiliar");
+	if (EhAuxiliar(L.t)) {
+		pnpush(N1,"_auxiliar");
 
 	# --- determinantes (artigos, demonstrativos, possessivos, ...) ---
-	} else if (EhDeterminante(L("t"))) {
-		pnpush(N(1),"_determinante");
+	} else if (EhDeterminante(L.t)) {
+		pnpush(N1,"_determinante");
 
 	# --- preposições com homógrafo verbal, fixadas por lista ("pela", "para",
 	#     "sobre" ...): no português são esmagadoramente preposições. ---
-	} else if (EhPalavra(L("t"),G("preposicoes"))) {
-		pnpush(N(1),"_preposicao");
+	} else if (EhPalavra(L.t,G.preposicoes)) {
+		pnpush(N1,"_preposicao");
 
 	# --- demais preposições verdadeiras (preposição que não é verbo) ---
 	#     "da", "no", "de", "em" ...  As contnrações já vêm marcadas "prep"
 	#     pelo dicionário.
-	} else if (N("prep",1) && !N("v",1)) {
-		pnpush(N(1),"_preposicao");
+	} else if (N1.prep && !N1.v) {
+		pnpush(N1,"_preposicao");
 
 	# --- pronomes confiáveis (pronome sem leitura aberta) ---
-	} else if (N("pron",1) && !N("s",1) && !N("v",1) && !N("adj",1)) {
-		pnpush(N(1),"_pronome");
+	} else if (N1.pron && !N1.s && !N1.v && !N1.adj) {
+		pnpush(N1,"_pronome");
 
 	# --- conjunções coordenativas fixadas por lista ("e", "mas", "ou", ...):
 	#     no dicionário arrastam leituras nominais/pronominais espúrias, por
 	#     isso fixamo-las aqui antes da classe aberta. ---
-	} else if (EhPalavra(L("t"),G("coordfixas"))) {
-		pnpush(N(1),"_conjuncao");
+	} else if (EhPalavra(L.t,G.coordfixas)) {
+		pnpush(N1,"_conjuncao");
 
 	# --- conjunções confiáveis ---
-	} else if (N("conj",1) && !N("v",1) && !N("s",1) && !N("adj",1)) {
-		pnpush(N(1),"_conjuncao");
+	} else if (N1.conj && !N1.v && !N1.s && !N1.adj) {
+		pnpush(N1,"_conjuncao");
 
 	# --- interjeições ---
-	} else if (N("int",1) && N("pos num",1) == 1) {
-		pnpush(N(1),"_interjeicao");
+	} else if (N1.int && N1."pos num" == 1) {
+		pnpush(N1,"_interjeicao");
 
 	#############################################
 	# CLASSE ABERTA
 	#############################################
-	} else if (N("pos num",1) > 1) {
-		pnpush(N(1),"_ambiguo");
-	} else if (N("s",1)) {
-		pnpush(N(1),"_substantivo");
-	} else if (N("v",1)) {
-		pnpush(N(1),"_verbo");
-	} else if (N("adj",1)) {
-		pnpush(N(1),"_adjetivo");
-	} else if (N("adv",1)) {
-		pnpush(N(1),"_adverbio");
-	} else if (N("prep",1)) {
-		pnpush(N(1),"_preposicao");
-	} else if (N("pron",1)) {
-		pnpush(N(1),"_pronome");
-	} else if (N("conj",1)) {
-		pnpush(N(1),"_conjuncao");
+	} else if (N1."pos num" > 1) {
+		pnpush(N1,"_ambiguo");
+	} else if (N1.s) {
+		pnpush(N1,"_substantivo");
+	} else if (N1.v) {
+		pnpush(N1,"_verbo");
+	} else if (N1.adj) {
+		pnpush(N1,"_adjetivo");
+	} else if (N1.adv) {
+		pnpush(N1,"_adverbio");
+	} else if (N1.prep) {
+		pnpush(N1,"_preposicao");
+	} else if (N1.pron) {
+		pnpush(N1,"_pronome");
+	} else if (N1.conj) {
+		pnpush(N1,"_conjuncao");
 
 	# --- palavra desconhecida (nome próprio, número por extenso, ...):
 	#     tratamos como substantivo para que entre nos sintagmas. ---
 	} else {
-		pnpush(N(1),"_substantivo");
+		pnpush(N1,"_substantivo");
 	}
-	N("texto",1) = N("$text",1);
+	N1.texto = N1.$text;
 @RULES
 _xNIL <-
 	_xALPHA	### (1)
